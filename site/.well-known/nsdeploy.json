@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "proofswarm",
+      "front_man": "proofswarm_guide",
+      "aliases": [
+        "proofswarm",
+        "proofswarm_guide"
+      ],
+      "url": "proofswarm"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

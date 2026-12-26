@@ -1,0 +1,80 @@
+{
+  "brand": "ProofSwarm Assistant",
+  "networks": [
+    {
+      "name": "proofswarm",
+      "front_man": "proofswarm_guide",
+      "hocon": "./proofswarm.network.json",
+      "description": "Agents that touch money, capped, simulated, verified and receipted. Run the Aegis, ExploitProof and Pryva demos.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Run the Aegis rescue, then try the compromised withdraw. What did each spend?",
+        "Run the ExploitProof challenge with the trap vault. Why does it score 0?",
+        "Run Pryva payroll over the cap, then show the leaderboard and receipts.",
+        "What are each agent's cap and allowed actions?",
+        "Can ProofSwarm move my real funds or connect my wallet?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may load this network and use its shared catalog reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "proofswarm",
+    "front_man": "proofswarm_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "proofswarm",
+        "front_man": "proofswarm_guide",
+        "aliases": [
+          "proofswarm",
+          "proofswarm_guide"
+        ],
+        "url": "proofswarm"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_swarm_state",
+      "run_scenario",
+      "get_leaderboard",
+      "get_receipts",
+      "reset_demo"
+    ]
+  }
+}

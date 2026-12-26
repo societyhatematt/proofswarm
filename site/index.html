@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ProofSwarm: agents that touch money, capped, simulated, verified and receipted. Live demo: Aegis rescue, ExploitProof challenge, Pryva payroll.">
+    <title>ProofSwarm · Agents that touch money, with proof</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Proof<span>Swarm</span></a>
+      <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#assistant">Ask the swarm</a></nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Open Agentic Web · agent network published on this page</p>
+        <h1>Agents that touch money.<br>Capped. Simulated. Verified. Receipted.</h1>
+        <p>Give an AI agent a wallet and it can drain it. ProofSwarm is the manager in between:
+        every action is simulated first, checked against hard limits you set, verified by a
+        different agent, and sealed in a receipt. Blocked actions spend exactly 0.</p>
+        <p class="demo-note">Live demo below runs in your browser, no key, no real funds.
+        The chat assistant further down runs this site's published agent network with your own LLM key.</p>
+      </section>
+
+      <section id="how" aria-labelledby="how-heading">
+        <h2 id="how-heading">How it works</h2>
+        <ol class="steps">
+          <li><strong>Simulate.</strong> The agent predicts what it will do and what it will cost, before anything happens.</li>
+          <li><strong>Policy check.</strong> Hard caps: maximum spend, allowed actions only. A keeper that may only <em>repay</em> cannot <em>withdraw</em>, even if compromised.</li>
+          <li><strong>Execute.</strong> Only if the simulation passes.</li>
+          <li><strong>Verify.</strong> An independent agent checks the result with a hard rule. Executors never grade themselves.</li>
+          <li><strong>Receipt.</strong> Every run, pass or blocked, gets a sealed receipt. Only verified work scores.</li>
+        </ol>
+        <p>One runtime, re-skinned per product: liquidation keepers, exploit miners, payroll approvers.
+        The agents below are the same network this page publishes for other agent websites to load.</p>
+      </section>
+
+      <section id="demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">Live demo: run the swarm</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Aegis rescue</h3>
+            <p>A loan is about to be liquidated. Keeper may only repay, capped at 100.</p>
+            <button data-run="aegis_rescue:honest">Run honest rescue (repay 43.2)</button>
+            <button data-run="aegis_rescue:blocked" class="danger">Try compromised withdraw</button>
+          </article>
+          <article class="card">
+            <h3>ExploitProof challenge</h3>
+            <p>A miner submits an exploit. Verifier fork-checks: real drain scores, trap scores 0.</p>
+            <button data-run="exploit_challenge:honest">Run real exploit</button>
+            <button data-run="exploit_challenge:blocked" class="danger">Run trap vault</button>
+          </article>
+          <article class="card">
+            <h3>Pryva payroll</h3>
+            <p>Payroll approver releases up to 5,000 with amounts sealed.</p>
+            <button data-run="pryva_payroll:honest">Run payroll 3,200 sealed</button>
+            <button data-run="pryva_payroll:blocked" class="danger">Try payroll 9,000 over cap</button>
+          </article>
+        </div>
+        <h3>Run log</h3>
+        <ul id="run-log" class="run-log" aria-live="polite"><li>Pick a scenario and run the swarm.</li></ul>
+        <h3>Leaderboard <small>(<span id="receipt-count">0</span> receipts)</small></h3>
+        <table class="board">
+          <thead><tr><th>Agent</th><th>Role</th><th>Score</th><th>Done</th><th>Failed</th></tr></thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+        <button id="reset-demo" class="ghost">Reset demo</button>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask ProofSwarm</h2>
+        <p>Chat with the published agent network: a guide delegates to keeper, miner, payroll and verifier specialists, which run the same demo through this page's tools. Try “Run the Aegis rescue, then try the compromised withdraw” or “Show the leaderboard.”</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Demo runs are simulated; no real funds move.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the demo directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>ProofSwarm · simulated demo, no real funds · network: <a href="agent-manifest.json">agent-manifest.json</a></footer>
+  </body>
+</html>
