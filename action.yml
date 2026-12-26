@@ -1,0 +1,18 @@
+name: ProofSwarm PR check
+description: Fail PRs where an agent deleted tests, weakened assertions, added skips, raised its own cap, or tampered with receipts.
+inputs:
+  base:
+    description: Base ref to diff against
+    required: false
+    default: origin/main
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        python3 "${{ github.action_path }}/proofswarm/check.py" \
+          --base "${{ inputs.base }}" --head HEAD \
+          --receipt-out proofswarm-receipt.json

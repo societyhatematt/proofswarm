@@ -1,0 +1,25 @@
+name: ProofSwarm check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  proofswarm-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Catch agent mistakes (deleted tests, raised caps, tampered receipts)
+        run: |
+          python3 -m proofswarm.check \
+            --base "origin/${{ github.base_ref }}" --head HEAD \
+            --receipt-out proofswarm-receipt.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofswarm-receipt
+          path: proofswarm-receipt.json

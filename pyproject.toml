@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proofswarm"
+version = "0.2.0"
+description = "Agents that touch money, capped, simulated, verified, receipted. Plus a PR check that catches agent mistakes."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+proofswarm = "proofswarm.__main__:main"
+
+[tool.setuptools]
+packages = ["proofswarm"]

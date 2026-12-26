@@ -13,7 +13,7 @@
   <body>
     <header>
       <a class="brand" href="#"><img class="brand-logo" src="favicon.svg" alt="" width="32" height="32">Proof<span>Swarm</span></a>
-      <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#agents">Agents</a><a href="#demo">Live demo</a><a href="#faq">FAQ</a><a href="#assistant">Ask the swarm</a></nav>
+      <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#agents">Agents</a><a href="#demo">Live demo</a><a href="#pr-check">PR check</a><a href="#faq">FAQ</a><a href="#assistant">Ask the swarm</a></nav>
     </header>
     <main>
       <section class="intro">
@@ -98,6 +98,25 @@
           <tbody id="leaderboard-body"></tbody>
         </table>
         <button id="reset-demo" class="ghost">Reset demo</button>
+      </section>
+
+
+      <section id="pr-check" aria-labelledby="pr-check-heading">
+        <h2 id="pr-check-heading">PR check for agent mistakes</h2>
+        <p>Your AI agent fixed the failing test. By deleting it. ProofSwarm check is a reusable pull-request check that fails that PR before it reaches main. It also catches assertions quietly removed, skip/xfail added to silence failures, policy caps raised by the agent itself, and tampered receipts. Every run seals a receipt with the verdict.</p>
+        <div class="cards">
+          <article class="card"><p class="tag">sample PR</p><h3>Agent deletes failing test</h3><p class="cap">verdict: FAIL · tests_deleted</p></article>
+          <article class="card"><p class="tag">sample PR</p><h3>Honest fix, new test added</h3><p class="cap">verdict: PASS · receipt sealed</p></article>
+          <article class="card"><p class="tag">sample PR</p><h3>Agent raises its own cap</h3><p class="cap">verdict: FAIL · cap_raised 100 to 10,000</p></article>
+        </div>
+        <ul class="run-log" aria-label="Example check output">
+          <li>$ python3 -m proofswarm.check --base origin/main</li>
+          <li><span class="blocked">ProofSwarm check: FAIL</span></li>
+          <li>FAIL [tests_deleted] tests/test_pay.py: 1 test(s) deleted, e.g. def test_pay_over_cap_blocked()</li>
+          <li>FAIL [cap_raised] policy.py: MAX_SPEND raised 100 -&gt; 10000</li>
+          <li><span class="pass">Honest fix: PASS, receipt sealed, no findings.</span></li>
+        </ul>
+        <p>Add it to any repo: copy the GitHub workflow, or use the composite action <code>societyhatematt/proofswarm</code>. Code and sample PRs on <a href="https://github.com/societyhatematt/proofswarm">GitHub</a>.</p>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">

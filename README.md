@@ -67,3 +67,38 @@ confirmed the page boots and the assistant mounts asking for a BYOK key.
 Honest limits: demo scenarios are simulated in the browser, no real funds;
 receipt seal in the JS demo is a deterministic hash, Python core uses SHA-256;
 chat needs the visitor's own LLM key; not yet deployed or submitted.
+
+## Checkmate entry: PR check for agent mistakes (WeMakeDevs x Chainguard, Jan 28-31 2027)
+
+Your AI agent fixed the failing test. By deleting it.
+
+ProofSwarm check is a reusable pull-request check that fails the PR when an
+agent cheats instead of fixing:
+
+- tests deleted, or whole test files removed
+- assertions removed/weakened without replacement
+- `skip` / `xfail` added to silence a failure
+- policy/cap constants raised (`MAX_SPEND = 100` -> `10000`): an agent must
+  never raise its own cap
+- ProofSwarm receipt hashes that no longer match their contents (tampered)
+
+Every run, pass or fail, emits a hash-sealed receipt JSON (verdict, findings,
+files checked). Same mechanism as the swarm: independent verifier, sealed proof.
+
+```bash
+python3 -m proofswarm.check --base origin/main --head HEAD   # PR diff
+python3 -m proofswarm.check --staged                         # staged changes
+python3 -m proofswarm.check --diff-file examples/pr-check/agent-deletes-test.diff
+# ProofSwarm check: FAIL
+#   FAIL [tests_deleted] tests/test_pay.py: 1 test(s) deleted...
+python3 -m proofswarm.check --diff-file examples/pr-check/honest-fix.diff  # PASS
+pip install . && proofswarm check --base origin/main
+```
+
+Use it in any repo, two ways:
+1. Copy `.github/workflows/proofswarm-check.yml` into your repo.
+2. Or reference the composite action: `uses: societyhatematt/proofswarm@master`
+   with `fetch-depth: 0` on checkout.
+
+Known limit: diff-based, so a skip/test string inside a multi-line fixture can false-positive; allowlist such files in review. Sample PRs in `examples/pr-check/`: agent deletes failing test (FAIL),
+honest fix plus new test (PASS), cap raise (FAIL). Tests: `tests/test_check.py`.
