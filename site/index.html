@@ -17,13 +17,15 @@
     </header>
     <main>
       <section class="intro">
-        <p class="eyebrow">Open Agentic Web · agent network published on this page</p>
+        <p class="eyebrow"><span class="dot"></span>Open Agentic Web · agent network published on this page</p>
         <h1>Agents that touch money.<br>Capped. Simulated. Verified. Receipted.</h1>
         <p>Give an AI agent a wallet and it can drain it. ProofSwarm is the manager in between:
         every action is simulated first, checked against hard limits you set, verified by a
         different agent, and sealed in a receipt. Blocked actions spend exactly 0.</p>
         <p class="demo-note">Live demo below runs in your browser, no key, no real funds.
         The chat assistant further down runs this site's published agent network with your own LLM key.</p>
+        <div class="chips" aria-label="Guarantees"><span>hard caps</span><span>simulate first</span><span>independent verifier</span><span>sealed receipts</span><span>blocked = spend 0</span></div>
+        <div class="stats"><div><strong>4</strong><small>agents in network</small></div><div><strong>0</strong><small>spend when blocked</small></div><div><strong>100%</strong><small>runs receipted</small></div><div><strong>BYOK</strong><small>chat, your key</small></div></div>
       </section>
 
       <section id="how" aria-labelledby="how-heading">
@@ -43,19 +45,19 @@
         <h2 id="demo-heading">Live demo: run the swarm</h2>
         <div class="cards">
           <article class="card">
-            <h3>Aegis rescue</h3>
+            <p class="tag">keeper · cap 100</p><h3>Aegis rescue</h3>
             <p>A loan is about to be liquidated. Keeper may only repay, capped at 100.</p>
             <button data-run="aegis_rescue:honest">Run honest rescue (repay 43.2)</button>
             <button data-run="aegis_rescue:blocked" class="danger">Try compromised withdraw</button>
           </article>
           <article class="card">
-            <h3>ExploitProof challenge</h3>
+            <p class="tag">miner · cap 0</p><h3>ExploitProof challenge</h3>
             <p>A miner submits an exploit. Verifier fork-checks: real drain scores, trap scores 0.</p>
             <button data-run="exploit_challenge:honest">Run real exploit</button>
             <button data-run="exploit_challenge:blocked" class="danger">Run trap vault</button>
           </article>
           <article class="card">
-            <h3>Pryva payroll</h3>
+            <p class="tag">payroll · cap 5,000</p><h3>Pryva payroll</h3>
             <p>Payroll approver releases up to 5,000 with amounts sealed.</p>
             <button data-run="pryva_payroll:honest">Run payroll 3,200 sealed</button>
             <button data-run="pryva_payroll:blocked" class="danger">Try payroll 9,000 over cap</button>
