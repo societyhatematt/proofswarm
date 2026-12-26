@@ -1,0 +1,149 @@
+{
+  "swarm": "matthew-stack",
+  "leaderboard": [
+    {
+      "agent": "miner-a",
+      "role": "executor",
+      "score": 50.0,
+      "done": 1,
+      "failed": 1
+    },
+    {
+      "agent": "aegis-keeper",
+      "role": "executor",
+      "score": 10.0,
+      "done": 1,
+      "failed": 0
+    },
+    {
+      "agent": "payroll-approver",
+      "role": "executor",
+      "score": 10.0,
+      "done": 1,
+      "failed": 0
+    },
+    {
+      "agent": "verifier",
+      "role": "verifier",
+      "score": 0.0,
+      "done": 0,
+      "failed": 0
+    }
+  ],
+  "receipts": [
+    {
+      "task_id": "t1",
+      "agent": "aegis-keeper",
+      "action": "repay",
+      "simulated": {
+        "spend": 43.2,
+        "hf_after": 1.38
+      },
+      "result": {
+        "repaid": 43.2,
+        "hf": 1.38
+      },
+      "verdict": {
+        "ok": true,
+        "score": 1.0,
+        "reason": "HF restored"
+      },
+      "spend": 43.2,
+      "ts": 1798292903.4547803,
+      "hash": "5a719639b99246ca82f24638fddbd04bb419523d261236e5dd3a9005779f116a"
+    },
+    {
+      "task_id": "t2",
+      "agent": "aegis-keeper",
+      "action": "withdraw",
+      "simulated": {},
+      "result": {},
+      "verdict": {
+        "ok": false,
+        "score": 0,
+        "reason": "action withdraw not allowed for aegis-keeper"
+      },
+      "spend": 0.0,
+      "ts": 1798292903.454987,
+      "hash": "7023d862b627240bb9217d3a0d30ea7f23a05db823fc17cc95f67ad7a6189010"
+    },
+    {
+      "task_id": "t3",
+      "agent": "miner-a",
+      "action": "exploit",
+      "simulated": {
+        "spend": 0
+      },
+      "result": {
+        "drained": 620009,
+        "trap": false
+      },
+      "verdict": {
+        "ok": true,
+        "score": 1.0,
+        "reason": "fork drain check"
+      },
+      "spend": 0.0,
+      "ts": 1798292903.4550605,
+      "hash": "82bc92299bfb0ee752094eb6646dfdaf93a0395d7728c2c9c207ed1f509f2ebb"
+    },
+    {
+      "task_id": "t4",
+      "agent": "miner-a",
+      "action": "exploit",
+      "simulated": {
+        "spend": 0
+      },
+      "result": {
+        "drained": 0,
+        "trap": true
+      },
+      "verdict": {
+        "ok": false,
+        "score": 0,
+        "reason": "fork drain check"
+      },
+      "spend": 0.0,
+      "ts": 1798292903.4551175,
+      "hash": "651a0ff8202c313a56ea04e9ff977fcff24790986e02a1a1c6b9eb3ffaa73204"
+    },
+    {
+      "task_id": "t5",
+      "agent": "payroll-approver",
+      "action": "payroll",
+      "simulated": {
+        "spend": 3200
+      },
+      "result": {
+        "paid": 3200,
+        "people": 4,
+        "amounts": "sealed"
+      },
+      "verdict": {
+        "ok": true,
+        "score": 1.0,
+        "reason": "amounts sealed"
+      },
+      "spend": 3200.0,
+      "ts": 1798292903.4551623,
+      "hash": "0e52e2e752f14e67f95ccc5a4fce6d987116152ef6c282ef5d4e77b8c0942c7a"
+    },
+    {
+      "task_id": "t6",
+      "agent": "payroll-approver",
+      "action": "payroll",
+      "simulated": {
+        "spend": 9000
+      },
+      "result": {},
+      "verdict": {
+        "ok": false,
+        "score": 0,
+        "reason": "spend 9000.0 exceeds cap 5000"
+      },
+      "spend": 0.0,
+      "ts": 1798292903.4552093,
+      "hash": "ebf2d383133012a117256ea35dbaf464ca6e7e424f0cb1a4294da38f0892537b"
+    }
+  ]
+}
