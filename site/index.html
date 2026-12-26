@@ -13,7 +13,7 @@
   <body>
     <header>
       <a class="brand" href="#"><img class="brand-logo" src="favicon.svg" alt="" width="32" height="32">Proof<span>Swarm</span></a>
-      <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#assistant">Ask the swarm</a></nav>
+      <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#agents">Agents</a><a href="#demo">Live demo</a><a href="#faq">FAQ</a><a href="#assistant">Ask the swarm</a></nav>
     </header>
     <main>
       <section class="intro">
@@ -24,8 +24,21 @@
         different agent, and sealed in a receipt. Blocked actions spend exactly 0.</p>
         <p class="demo-note">Live demo below runs in your browser, no key, no real funds.
         The chat assistant further down runs this site's published agent network with your own LLM key.</p>
+        <div class="cta-row"><a class="cta primary" href="#demo">Run the live demo</a><a class="cta" href="#assistant">Ask the swarm</a></div>
         <div class="chips" aria-label="Guarantees"><span>hard caps</span><span>simulate first</span><span>independent verifier</span><span>sealed receipts</span><span>blocked = spend 0</span></div>
-        <div class="stats"><div><strong>4</strong><small>agents in network</small></div><div><strong>0</strong><small>spend when blocked</small></div><div><strong>100%</strong><small>runs receipted</small></div><div><strong>BYOK</strong><small>chat, your key</small></div></div>
+        <div class="stats"><div><strong>5</strong><small>agents in network</small></div><div><strong>0</strong><small>spend when blocked</small></div><div><strong>100%</strong><small>runs receipted</small></div><div><strong>BYOK</strong><small>chat, your key</small></div></div>
+      </section>
+
+
+      <section id="problem" aria-labelledby="problem-heading">
+        <h2 id="problem-heading">The problem</h2>
+        <p>Agents are getting wallets, trading accounts and payroll keys. One bad prompt, one compromised agent, one wrong call, and the money is gone. A normal agent can spend first and explain later.</p>
+        <div class="cards">
+          <article class="card"><p class="tag">risk 01</p><h3>Uncapped spend</h3><p>An agent with a wallet can move more than you meant. There is no hard stop.</p></article>
+          <article class="card"><p class="tag">risk 02</p><h3>Wrong action</h3><p>A keeper meant to repay a loan should never be able to withdraw from it.</p></article>
+          <article class="card"><p class="tag">risk 03</p><h3>Self grading</h3><p>If the agent that did the work also marks it done, bad work still scores.</p></article>
+        </div>
+        <p>ProofSwarm sits between the agent and the money. It checks every action before it happens, and proves what happened after.</p>
       </section>
 
       <section id="how" aria-labelledby="how-heading">
@@ -41,8 +54,22 @@
         The agents below are the same network this page publishes for other agent websites to load.</p>
       </section>
 
+
+      <section id="agents" aria-labelledby="agents-heading">
+        <h2 id="agents-heading">Meet the swarm</h2>
+        <p>One guide, three specialists and one verifier, each with one job and a hard limit. The guide talks to you. The specialists act. The verifier only checks.</p>
+        <div class="cards roster">
+          <article class="card"><p class="tag">front desk</p><h3>ProofSwarm guide</h3><p>Reads your request and hands it to the right specialist. It never touches money itself.</p><p class="cap">cap: no spend</p></article>
+          <article class="card"><p class="tag">keeper</p><h3>Aegis keeper</h3><p>Repays a loan before it gets liquidated. Repay only. Withdraw is not on its list.</p><p class="cap">cap: 100, repay only</p></article>
+          <article class="card"><p class="tag">miner</p><h3>ExploitProof miner</h3><p>Submits exploit attempts against test vaults. A real drain scores. A trap scores 0.</p><p class="cap">cap: 0 spend</p></article>
+          <article class="card"><p class="tag">payroll</p><h3>Pryva payroll approver</h3><p>Releases team payroll with amounts sealed. Over the cap, it stops before spending.</p><p class="cap">cap: 5,000, sealed</p></article>
+          <article class="card"><p class="tag">verifier</p><h3>Proof verifier</h3><p>Checks every result with a hard rule and seals the receipt. It never executes.</p><p class="cap">cap: read only</p></article>
+        </div>
+      </section>
+
       <section id="demo" aria-labelledby="demo-heading">
         <h2 id="demo-heading">Live demo: run the swarm</h2>
+        <p>Try both sides of each scenario. The honest run should pass and score. The blocked run should stop with spend 0 and score 0. Every run lands in the log, gets a receipt, and updates the leaderboard below. Only verified work scores.</p>
         <div class="cards">
           <article class="card">
             <p class="tag">keeper · cap 100</p><h3>Aegis rescue</h3>
@@ -90,7 +117,32 @@
           <div data-ns-slot="chat"></div>
         </div>
       </section>
+
+      <section id="limits" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Honest limits</h2>
+        <ul class="plain-list">
+          <li>This demo is simulated in your browser. No real funds move here.</li>
+          <li>Policy checks on this page show the mechanism. With real funds, the hard guarantee must also live onchain, in vault or escrow caps the agent cannot bypass.</li>
+          <li>A verifier is only as good as its check. ProofSwarm uses hard rules where it can, not an agent grading its own homework.</li>
+          <li>Chat runs with your own LLM key. The demo needs no key at all.</li>
+        </ul>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">FAQ</h2>
+        <details class="faq-item"><summary>What happens when an action is blocked?</summary><p>It stops before execution. Spend is 0, score is 0, and the receipt says why it was blocked.</p></details>
+        <details class="faq-item"><summary>Can an agent raise its own cap?</summary><p>No. Caps and allowed actions are set by policy, outside the agent. The agent can ask. It cannot approve itself.</p></details>
+        <details class="faq-item"><summary>Who checks the work?</summary><p>A separate verifier agent, using a hard rule for each scenario. The agent that acted never grades itself.</p></details>
+        <details class="faq-item"><summary>Do I need a key or a wallet?</summary><p>No. The live demo runs free in your browser. Only the chat needs your own LLM key.</p></details>
+        <details class="faq-item"><summary>Can other agent websites use this network?</summary><p>Yes. This page publishes its agent network in <a href="agent-manifest.json">agent-manifest.json</a> and <a href="proofswarm.network.json">proofswarm.network.json</a>, so other agent sites can load it and call its public reads.</p></details>
+      </section>
+
+      <section class="final-cta" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">See it block something</h2>
+        <p>Run the compromised withdraw. Watch it stop at spend 0. That one click is the whole idea.</p>
+        <div class="cta-row"><a class="cta primary" href="#demo">Run the live demo</a><a class="cta" href="#assistant">Ask the swarm</a></div>
+      </section>
     </main>
-    <footer>ProofSwarm · simulated demo, no real funds · network: <a href="agent-manifest.json">agent-manifest.json</a></footer>
+    <footer><span>ProofSwarm · simulated demo, no real funds</span><span class="footer-links"><a href="https://github.com/societyhatematt/proofswarm">GitHub</a><a href="agent-manifest.json">agent-manifest.json</a><a href="proofswarm.network.json">network</a><a href="#demo">live demo</a></span></footer>
   </body>
 </html>
