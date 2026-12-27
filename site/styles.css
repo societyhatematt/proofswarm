@@ -241,3 +241,10 @@ footer{background:#07130c;color:#b7cbbd;border:0}.footer-links a{color:#b7cbbd}
 .tag{color:#14532d!important}.mind-sub{color:#2f3d33}
 .final-cta{margin-left:5vw;margin-right:5vw}
 @media(max-width:760px){.field-tabs button{flex:1 1 30%;padding:.6rem .4rem;font-size:.85rem}.mind-orb .core{inset:5% 22%}}
+.mind-orb{aspect-ratio:1;max-height:62vh;margin:auto;width:min(100%,62vh)}
+.mind-orb .core{inset:12%}
+.constellation,.mind-hero{user-select:none;-webkit-user-select:none}
+.card .cap{color:#14532d}
+button.danger,.blocked{color:#b3261e!important}
+.constellation{min-height:72svh}.field-tabs{bottom:1rem}
+@media(max-width:760px){.mind-orb{width:min(88vw,42vh);height:auto}.constellation{min-height:68svh}}
