@@ -218,3 +218,19 @@ header{flex-wrap:wrap} nav{overflow-x:auto;white-space:nowrap;scrollbar-width:no
 .mind-orb .core{inset:22% 2%;border-radius:48% 52% 55% 45%}
 .constellation{min-height:86svh}
 @media(max-width:760px){header{padding:.7rem 1rem}nav{order:3;width:100%}.mind-hero{padding:5.5rem 1.25rem 2.5rem}.mind-hero h1{font-size:3.6rem}.mind-orb{height:28vh}.constellation{min-height:78svh}.const-copy h2{font-size:3.2rem}.cards{grid-template-columns:1fr}.board{display:block;overflow-x:auto}section{padding-left:1.25rem;padding-right:1.25rem}}
+
+/* Unified ProofSwarm palette: cream, ink, green. Red only blocked. */
+body{background:#f3f6ee;color:#101a12}body::before{display:none}
+header{background:rgba(243,246,238,.88);border-color:#101a121a}.brand{color:#101a12}.brand span{color:#15803d}nav a{color:#465248}nav a:hover{color:#15803d;background:#e4efdc;border-color:#15803d33}
+main{max-width:none;padding:0}main>section:not(.mind-hero):not(.constellation){max-width:1080px;margin:0 auto;padding-left:5vw;padding-right:5vw}
+.mind-hero{background:linear-gradient(135deg,#f7f8f1,#e2efdb);color:#101a12}.mind-sub{color:#465248}.glass-pill{background:#ffffff88;border-color:#101a1226;color:#101a12}.scroll-cue{color:#101a12}
+.constellation{background:#07130c}.const-copy p{color:#b7cbbd}.field-tabs button.active{color:#07130c}
+h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em}h2::before{content:"";}section>p,.plain-list,.faq-item p{color:#3d4a40}
+.card,.steps li,.stats div,.faq-item,.demo-note{background:#fbfcf7;border-color:#101a121a;color:#101a12;box-shadow:none}.card p,.assistant-note{color:#556257}.card:hover{border-color:#15803d66;box-shadow:0 16px 36px #101a1214}
+.tag,.cap,.eyebrow{color:#15803d!important}.steps strong,.faq-item summary,.stats strong{color:#101a12}.stats small{color:#556257}
+button{background:#15803d;color:white;border-color:#15803d}button.danger{color:#b3261e;border-color:#b3261e66;background:transparent}button.ghost{color:#15803d;border-color:#15803d55}
+.run-log{background:#07130c;color:#bbf7d0;border-color:#15803d44}.board{background:#fbfcf7;border-color:#101a121a}.board th{background:#e4efdc;color:#14532d}.board th,.board td{border-color:#101a1214}
+.cta{background:#fbfcf7;color:#14532d;border-color:#15803d44}.cta.primary{background:#15803d;color:white}.final-cta{background:#e2efdb;border-color:#15803d33}
+footer{background:#07130c;color:#b7cbbd;border:0}.footer-links a{color:#b7cbbd}
+#agent-app{--ns-bg:#fbfcf7;--ns-fg:#101a12;--ns-primary:#15803d;--ns-accent:#14532d;--ns-border:#101a1222;--ns-panelbg:#f3f6ee;--ns-msgbg:#e4efdc;--ns-muted:#556257}
+@media(max-width:760px){main>section:not(.mind-hero):not(.constellation){padding-left:1.25rem;padding-right:1.25rem}}
