@@ -16,21 +16,9 @@
       <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#agents">Agents</a><a href="#demo">Live demo</a><a href="#pr-check">PR check</a><a href="#faq">FAQ</a><a href="#assistant">Ask the swarm</a></nav>
     </header>
     <main>
-      <section class="intro">
-        <p class="eyebrow"><span class="dot"></span>Open Agentic Web · agent network published on this page</p>
-        <h1>Agents that touch money.<br>Capped. Simulated. Verified. Receipted.</h1>
-        <p>Give an AI agent a wallet and it can drain it. ProofSwarm is the manager in between:
-        every action is simulated first, checked against hard limits you set, verified by a
-        different agent, and sealed in a receipt. Blocked actions spend exactly 0.</p>
-        <p class="demo-note">Live demo below runs in your browser, no key, no real funds.
-        The chat assistant further down runs this site's published agent network with your own LLM key.</p>
-        <div class="cta-row"><a class="cta primary" href="#demo">Run the live demo</a><a class="cta" href="#assistant">Ask the swarm</a></div>
-        <div class="chips" aria-label="Guarantees"><span>hard caps</span><span>simulate first</span><span>independent verifier</span><span>sealed receipts</span><span>blocked = spend 0</span></div>
-        <div class="stats"><div><strong>5</strong><small>agents in network</small></div><div><strong>0</strong><small>spend when blocked</small></div><div><strong>100%</strong><small>runs receipted</small></div><div><strong>BYOK</strong><small>chat, your key</small></div></div>
-      </section>
-
-
-      <section id="problem" aria-labelledby="problem-heading">
+      <section class="mind-hero"><div class="mind-copy"><p class="mind-eyebrow">ProofSwarm</p><h1>Agents act.<br><em>Proof decides.</em></h1><p class="mind-sub">Capped. Simulated. Verified. Receipted.<br>Blocked actions spend 0.</p><a class="glass-pill" href="#demo">Run the swarm</a></div><div class="mind-orb" aria-hidden="true"><div class="ring"></div><div class="core">✓</div><span class="shard s1"></span><span class="shard s2"></span><span class="shard s3"></span></div><a class="scroll-cue" href="#constellation">Explore proof ↓</a></section>
+<section id="constellation" class="constellation"><canvas id="swarm-canvas" aria-label="Drag to turn swarm"></canvas><div class="const-copy"><p>Drag to turn. Tap a light.</p><h2 id="verdict">Verified.</h2><p id="verdict-sub">Independent verifier.<br>Sealed receipt.</p><p class="poem" id="poem">5 agents. 0 blocked spend.</p></div><div class="field-tabs" role="tablist"><button data-state="verified" class="active">Verified</button><button data-state="blocked">Blocked</button><button data-state="keeper">Keeper</button><button data-state="miner">Miner</button><button data-state="payroll">Payroll</button></div></section>
+<section id="problem" aria-labelledby="problem-heading">
         <h2 id="problem-heading">The problem</h2>
         <p>Agents are getting wallets, trading accounts and payroll keys. One bad prompt, one compromised agent, one wrong call, and the money is gone. A normal agent can spend first and explain later.</p>
         <div class="cards">
@@ -164,5 +152,5 @@
     </main>
     <footer><span>ProofSwarm · simulated demo, no real funds</span><span class="footer-links"><a href="https://github.com/societyhatematt/proofswarm">GitHub</a><a href="agent-manifest.json">agent-manifest.json</a><a href="proofswarm.network.json">network</a><a href="#demo">live demo</a></span></footer>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>
-  </body>
+  <script src="mind.js"></script></body>
 </html>

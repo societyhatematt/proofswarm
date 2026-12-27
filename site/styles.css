@@ -191,3 +191,20 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .footer-links a{color:var(--muted);text-decoration:none}
 .footer-links a:hover{color:var(--green2)}
 @media(max-width:760px){.cta-row .cta{flex:1;text-align:center}.final-cta{padding:26px 20px}nav a{font-size:13.5px}}
+
+.mind-hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#f7f5ff,#e9e4ff);color:#17102b;padding:7rem 6vw}
+.mind-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(4rem,9vw,8.5rem);line-height:.95;letter-spacing:-.04em;font-weight:500;margin:.5rem 0}
+.mind-hero h1 em{color:#16a34a}.mind-eyebrow{letter-spacing:.25em;text-transform:uppercase;font-size:.75rem}.mind-sub{font-size:1.1rem;line-height:1.6;color:#4b4560}
+.glass-pill{display:inline-block;margin-top:1.5rem;padding:.85rem 1.4rem;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(23,16,43,.15);backdrop-filter:blur(12px);color:#17102b;text-decoration:none}
+.mind-orb{position:relative;height:70vh}.mind-orb .core{position:absolute;inset:18% 8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bbf7d0 35%,#16a34a 75%,#052e16);display:grid;place-items:center;font-size:7rem;color:white;box-shadow:0 40px 100px #16a34a55}
+.mind-orb .ring{position:absolute;inset:28% -15%;border:2px solid #22c55e88;border-radius:50%;transform:rotate(-18deg)}
+.shard{position:absolute;width:54px;height:54px;background:#86efac88;clip-path:polygon(50% 0,100% 100%,0 80%);animation:float 5s ease-in-out infinite}.s1{top:8%;right:20%}.s2{bottom:12%;left:5%;animation-delay:1s}.s3{top:45%;right:-2%;animation-delay:2s}@keyframes float{50%{transform:translateY(-18px) rotate(12deg)}}
+.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:#17102b;text-decoration:none;font-size:.85rem}
+.constellation{min-height:100svh;position:relative;background:#050b1e;color:white;overflow:hidden}
+#swarm-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.const-copy{position:relative;z-index:2;padding:18vh 6vw;pointer-events:none}.const-copy h2{font-family:Georgia,serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:500;margin:.3rem 0;color:#22c55e;transition:color .7s}
+.const-copy p{color:#cbd5e1;line-height:1.6}.poem{margin-top:2rem}
+.field-tabs{position:absolute;z-index:3;bottom:2rem;left:6vw;right:6vw;display:flex;gap:.6rem;overflow:auto}
+.field-tabs button{padding:.7rem 1.1rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:white;backdrop-filter:blur(10px)}
+.field-tabs button.active{background:white;color:#050b1e}
+@media(max-width:760px){.mind-hero{grid-template-columns:1fr;padding-top:6rem}.mind-orb{height:42vh}.mind-hero h1{font-size:4.2rem}}
