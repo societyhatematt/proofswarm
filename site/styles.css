@@ -234,3 +234,10 @@ button{background:#15803d;color:white;border-color:#15803d}button.danger{color:#
 footer{background:#07130c;color:#b7cbbd;border:0}.footer-links a{color:#b7cbbd}
 #agent-app{--ns-bg:#fbfcf7;--ns-fg:#101a12;--ns-primary:#15803d;--ns-accent:#14532d;--ns-border:#101a1222;--ns-panelbg:#f3f6ee;--ns-msgbg:#e4efdc;--ns-muted:#556257}
 @media(max-width:760px){main>section:not(.mind-hero):not(.constellation){padding-left:1.25rem;padding-right:1.25rem}}
+.const-copy{background:linear-gradient(90deg,rgba(7,19,12,.88),transparent);max-width:720px}
+.field-tabs{flex-wrap:wrap;overflow:visible}.field-tabs button{flex:1 1 auto}
+.mind-orb .core{border-radius:50%;inset:18% 12%}
+.glass-pill:first-of-type{background:#15803d;color:#fff}
+.tag{color:#14532d!important}.mind-sub{color:#2f3d33}
+.final-cta{margin-left:5vw;margin-right:5vw}
+@media(max-width:760px){.field-tabs button{flex:1 1 30%;padding:.6rem .4rem;font-size:.85rem}.mind-orb .core{inset:5% 22%}}
